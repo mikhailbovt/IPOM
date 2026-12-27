@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Local settings and generated data
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.sqlite*
+*.db
+*.npy
+*.npz
+*.zip
+*.tar.gz
+checkpoints/
+data/
+outputs/
+runs/

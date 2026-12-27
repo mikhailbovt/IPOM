@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use IPOM in your research, please cite this software."
+title: "IPOM: Intervention-Preserving Operator Memory"
+type: software
+authors:
+  - family-names: Bovt
+    given-names: Mikhail
+repository-code: "https://github.com/mikhailbovt/IPOM"
+license: Apache-2.0
+version: 0.1.0

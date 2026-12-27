@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipom"
+version = "0.1.0"
+description = "Intervention-Preserving Operator Memory"
+authors = [{ name = "Mikhail Bovt" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["neural-architecture", "associative-memory", "recurrent-networks", "pytorch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.9.1,<3"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2,<2", "numpy>=1.26", "pytest>=8.4,<10", "ruff==0.17.8"]
+
+[project.urls]
+Repository = "https://github.com/mikhailbovt/IPOM"
+Documentation = "https://github.com/mikhailbovt/IPOM/blob/main/docs/architecture.md"
+Issues = "https://github.com/mikhailbovt/IPOM/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ipom", "ipom.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM", "RUF"]

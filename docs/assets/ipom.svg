@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">IPOM</title>
+  <desc id="desc">Intervention-Preserving Operator Memory. One coral signal changes course inside a field of continuous teal paths.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0.3">
+      <stop stop-color="#091821"/>
+      <stop offset="1" stop-color="#102933"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#65c9bf" stop-opacity="0.29"/>
+      <stop offset="0.36" stop-color="#86ede0"/>
+      <stop offset="0.74" stop-color="#9aefe2"/>
+      <stop offset="1" stop-color="#6bc4c5" stop-opacity="0.48"/>
+    </linearGradient>
+    <pattern id="pin" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#b1ece7" opacity=".19"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#paper)" rx="18"/>
+  <g transform="translate(0,0)">
+  <g fill="#eff7f4" transform="translate(70 69)">
+    <path d="M0 0h25v126H0z"/>
+    <path fill-rule="evenodd" d="M51 0h55c29 0 48 16 48 43s-19 44-48 44H76v39H51ZM76 22v43h29c15 0 24-8 24-22 0-13-9-21-24-21Z"/>
+    <path fill-rule="evenodd" d="M232-3a66 66 0 1 1 0 132 66 66 0 1 1 0-132Zm0 24a41 42 0 1 0 0 84 41 42 0 1 0 0-84Z"/>
+    <path d="M320 126V0h29l41 72 41-72h29v126h-25V40l-38 66h-14l-38-66v86Z"/>
+    <circle cx="232" cy="63" r="10" fill="#ff764d"/>
+  </g>
+  <text x="70" y="243" fill="#cce2de" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="400">Intervention-Preserving Operator Memory</text>
+  <rect x="590" y="0" width="690" height="320" fill="url(#pin)"/>
+  <g fill="none" stroke="#7dc8c4" stroke-opacity=".22">
+    <path d="M640 160h586M934 21v278" stroke-dasharray="2 6"/>
+    <circle cx="934" cy="160" r="124"/>
+    <circle cx="934" cy="160" r="139" stroke-dasharray="1 7"/>
+  </g>
+  <g transform="translate(0 24) scale(1 .85)" fill="none" stroke="url(#wave)" stroke-width="1.65" stroke-linecap="round">
+    <path d="M626 92 C744 92 786 114.8 934 30 S1120 92 1242 92" opacity="0.6"/>
+    <path d="M626 95.6 C744 95.6 786.9 123.1 934 36.8 S1120 95.6 1242 95.6" opacity="0.6"/>
+    <path d="M626 99.2 C744 99.2 787.9 130.5 934 43.7 S1120 99.2 1242 99.2" opacity="0.6"/>
+    <path d="M626 102.7 C744 102.7 788.8 136.6 934 50.5 S1120 102.7 1242 102.7" opacity="0.6"/>
+    <path d="M626 106.3 C744 106.3 789.8 141.4 934 57.4 S1120 106.3 1242 106.3" opacity="0.6"/>
+    <path d="M626 109.9 C744 109.9 790.7 144.7 934 64.2 S1120 109.9 1242 109.9" opacity="0.6"/>
+    <path d="M626 113.5 C744 113.5 791.7 146.4 934 71.1 S1120 113.5 1242 113.5" opacity="0.6"/>
+    <path d="M626 117.1 C744 117.1 792.6 146.5 934 77.9 S1120 117.1 1242 117.1" opacity="0.6"/>
+    <path d="M626 120.6 C744 120.6 793.6 144.9 934 84.7 S1120 120.6 1242 120.6" opacity="0.6"/>
+    <path d="M626 124.2 C744 124.2 794.5 141.7 934 91.6 S1120 124.2 1242 124.2" opacity="0.7"/>
+    <path d="M626 127.8 C744 127.8 795.5 136.8 934 98.4 S1120 127.8 1242 127.8" opacity="0.7"/>
+    <path d="M626 131.4 C744 131.4 796.4 130.5 934 105.3 S1120 131.4 1242 131.4" opacity="0.7"/>
+    <path d="M626 134.9 C744 134.9 797.4 122.8 934 112.1 S1120 134.9 1242 134.9" opacity="0.8"/>
+    <path d="M626 138.5 C744 138.5 798.3 114 934 118.9 S1120 138.5 1242 138.5" opacity="0.8"/>
+    <path d="M626 142.1 C744 142.1 799.3 104.2 934 125.8 S1120 142.1 1242 142.1" opacity="0.8"/>
+    <path d="M626 145.7 C744 145.7 800.2 93.7 934 132.6 S1120 145.7 1242 145.7" opacity="0.9"/>
+    <path d="M626 149.3 C744 149.3 801.2 82.7 934 139.5 S1120 149.3 1242 149.3" opacity="0.9"/>
+    <path d="M626 152.8 C744 152.8 802.1 71.6 934 146.3 S1120 152.8 1242 152.8" opacity="0.9"/>
+    <path d="M626 156.4 C744 156.4 803.1 60.6 934 153.2 S1120 156.4 1242 156.4" opacity="0.9"/>
+    <path d="M626 160 C744 160 804 50 934 160 S1120 160 1242 160" opacity="0.9"/>
+    <path d="M626 163.6 C744 163.6 804.9 40.2 934 166.8 S1120 163.6 1242 163.6" opacity="0.9"/>
+    <path d="M626 167.2 C744 167.2 805.9 31.4 934 173.7 S1120 167.2 1242 167.2" opacity="0.9"/>
+    <path d="M626 170.7 C744 170.7 806.8 24 934 180.5 S1120 170.7 1242 170.7" opacity="0.9"/>
+    <path d="M626 174.3 C744 174.3 807.8 18.3 934 187.4 S1120 174.3 1242 174.3" opacity="0.9"/>
+    <path d="M626 177.9 C744 177.9 808.7 14.3 934 194.2 S1120 177.9 1242 177.9" opacity="0.8"/>
+    <path d="M626 181.5 C744 181.5 809.7 12.5 934 201.1 S1120 181.5 1242 181.5" opacity="0.8"/>
+    <path d="M626 185.1 C744 185.1 810.6 13 934 207.9 S1120 185.1 1242 185.1" opacity="0.8"/>
+    <path d="M626 188.6 C744 188.6 811.6 15.9 934 214.7 S1120 188.6 1242 188.6" opacity="0.7"/>
+    <path d="M626 192.2 C744 192.2 812.5 21.3 934 221.6 S1120 192.2 1242 192.2" opacity="0.7"/>
+    <path d="M626 195.8 C744 195.8 813.5 29.3 934 228.4 S1120 195.8 1242 195.8" opacity="0.7"/>
+    <path d="M626 199.4 C744 199.4 814.4 40 934 235.3 S1120 199.4 1242 199.4" opacity="0.6"/>
+    <path d="M626 202.9 C744 202.9 815.4 53.2 934 242.1 S1120 202.9 1242 202.9" opacity="0.6"/>
+    <path d="M626 206.5 C744 206.5 816.3 68.9 934 248.9 S1120 206.5 1242 206.5" opacity="0.6"/>
+    <path d="M626 210.1 C744 210.1 817.3 86.9 934 255.8 S1120 210.1 1242 210.1" opacity="0.6"/>
+    <path d="M626 213.7 C744 213.7 818.2 107.2 934 262.6 S1120 213.7 1242 213.7" opacity="0.6"/>
+    <path d="M626 217.3 C744 217.3 819.2 129.4 934 269.5 S1120 217.3 1242 217.3" opacity="0.6"/>
+    <path d="M626 220.8 C744 220.8 820.1 153.3 934 276.3 S1120 220.8 1242 220.8" opacity="0.6"/>
+    <path d="M626 224.4 C744 224.4 821.1 178.7 934 283.2 S1120 224.4 1242 224.4" opacity="0.6"/>
+    <path d="M626 228 C744 228 822 205.2 934 290 S1120 228 1242 228" opacity="0.6"/>
+  </g>
+  <g fill="none" stroke="#ff764d" stroke-linecap="round">
+    <path d="M626 160C749 160 830 241 934 160S1110 64 1242 111" stroke-width="9" stroke="#0f2530"/>
+    <path d="M626 160C749 160 830 241 934 160S1110 64 1242 111" stroke-width="4.5"/>
+    <circle cx="934" cy="160" r="19" fill="#10242e" stroke-width="2.4"/>
+  </g>
+  <g fill="#ff764d">
+    <circle cx="626" cy="160" r="6"/>
+    <circle cx="934" cy="160" r="9.5"/>
+    <circle cx="1242" cy="111" r="6"/>
+  </g>
+  </g>
+</svg>

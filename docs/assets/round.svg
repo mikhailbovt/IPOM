@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="538" viewBox="0 0 1180 538" role="img" aria-labelledby="title desc">
+  <title id="title">A synchronous IPOM round</title>
+  <desc id="desc">Motion and lighting both read a fixed context. Reversing velocity only changes the path. Both modules propose updates before the caller commits. Drawing reads the new path in a later round.</desc>
+  <defs>
+    <marker id="arrow" orient="auto" refX="7" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M0 0 8 4 0 8Z" fill="#487779"/>
+    </marker>
+    <marker id="orange" orient="auto" refX="7" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M0 0 8 4 0 8Z" fill="#cc5130"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#122f38;font-size:22px}
+      .label{font-size:18px;font-weight:600;letter-spacing:2px;fill:#406669}
+      .slot{font-family:Consolas,monospace;font-size:23px}
+      .hot{fill:#b74121}
+      .small{font-size:19px;fill:#49696c}
+      .module{font-weight:600}
+      .wire{stroke:#487779;fill:none;stroke-width:2.3;marker-end:url(#arrow)}
+      .signal{stroke:#cc5130;fill:none;stroke-width:2.3;marker-end:url(#orange)}
+    </style>
+  </defs>
+  <rect width="1180" height="538" rx="18" fill="#f4f7f5"/>
+  <g>
+    <text class="label" x="44" y="53">WORKSPACE  v</text>
+    <text class="label" x="392" y="53">ACTIVE MODULES</text>
+    <text class="label" x="813" y="53">PROPOSALS</text>
+  </g>
+  <g fill="#fff" stroke="#a9c7c3" stroke-width="2">
+    <rect x="44" y="86" width="212" height="316" rx="13"/>
+    <rect x="392" y="86" width="325" height="136" rx="13"/>
+    <rect x="392" y="266" width="325" height="136" rx="13"/>
+    <rect x="813" y="300" width="142" height="68" rx="10"/>
+  </g>
+  <g fill="#fff1e9" stroke="#eb8962" stroke-width="2">
+    <rect x="62" y="111" width="176" height="62" rx="8"/>
+    <rect x="813" y="120" width="142" height="68" rx="10"/>
+  </g>
+  <g fill="#e3f0ec">
+    <rect x="62" y="213" width="176" height="62" rx="8"/>
+    <rect x="62" y="315" width="176" height="62" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="slot hot" x="150" y="149">velocity</text>
+    <text class="slot" x="150" y="251">context</text>
+    <text class="slot" x="150" y="353">lamp</text>
+    <text class="slot hot" x="884" y="161">path</text>
+    <text class="slot" x="884" y="341">glow</text>
+  </g>
+  <g>
+    <path d="M238 142H376" class="signal"/>
+    <path d="M238 346H376" class="wire"/>
+    <path d="M238 244H308Q323 244 323 229V203Q323 188 338 188H376" class="wire"/>
+    <path d="M308 244Q323 244 323 259V285Q323 300 338 300H376" class="wire"/>
+    <circle cx="312" cy="244" r="4" fill="#487779"/>
+    <path d="M717 154H798" class="signal"/>
+    <path d="M717 334H798" class="wire"/>
+    <path d="M955 154H978Q993 154 993 169V209Q993 224 1008 224H1021" class="signal"/>
+    <path d="M955 334H978Q993 334 993 319V279Q993 264 1008 264H1021" class="wire"/>
+  </g>
+  <g>
+    <text class="module" x="414" y="123">Motion</text>
+    <text class="small" x="414" y="161">Common ↔ Reason</text>
+    <text class="small" x="414" y="193">Private state · H, A</text>
+    <text class="module" x="414" y="303">Lighting</text>
+    <text class="small" x="414" y="341">Common ↔ Reason</text>
+    <text class="small" x="414" y="373">Private state · H, A</text>
+  </g>
+  <rect x="1036" y="177" width="106" height="134" rx="12" fill="#122f38"/>
+  <g text-anchor="middle">
+    <text x="1089" y="230" style="fill:#ffffff;font-size:20px">Commit</text>
+    <text class="slot" x="1089" y="267" style="fill:#9ee4d9">v + 1</text>
+  </g>
+  <path d="M44 442H1140" stroke="#b5cfca"/>
+  <circle cx="54" cy="487" r="6" fill="#cc5130"/>
+  <text class="small" x="76" y="494">Changed by intervention</text>
+  <circle cx="398" cy="487" r="6" fill="#487779"/>
+  <text class="small" x="420" y="494">Unchanged</text>
+  <text x="1140" y="494" text-anchor="end" style="font-weight:600;font-size:20px">Drawing reads path in the next round.</text>
+</svg>
