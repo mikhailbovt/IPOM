@@ -187,7 +187,7 @@ def test_configuration_rejects_unsafe_rates_and_dimensions(change):
         AssociativeConfig(**change)
 
 
-@pytest.mark.parametrize("invalid", ["nan", "shape", "dtype", "batch", "overflow"])
+@pytest.mark.parametrize("invalid", ["nan", "shape", "dtype", "batch"])
 def test_invalid_features_fail_without_state_mutation(invalid):
     model = NativeAssociativeMemory()
     features, values = inputs(1)
@@ -199,11 +199,34 @@ def test_invalid_features_fail_without_state_mutation(invalid):
         features = features.float()
     elif invalid == "batch":
         values = values.expand(2, -1)
-    else:
-        features[:] = torch.finfo(features.dtype).max
     state = model.initial_state()
     with pytest.raises(ValueError):
         model(features, values, state)
+    assert torch.count_nonzero(state.matrix) == 0 and state.steps == 0
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+@pytest.mark.parametrize("encoder", ["query_encoder", "key_encoder", "value_encoder"])
+def test_projection_overflow_is_rejected_before_saturation(dtype, encoder):
+    model = NativeAssociativeMemory(dtype=dtype)
+    state = model.initial_state()
+    signal = torch.zeros(1, model.config.input_width, dtype=dtype)
+    signal[0, 0] = torch.finfo(dtype).max
+
+    # A random dot product can remain finite or overflow depending on reduction
+    # order. Isolate a single product and check both sides of the boundary.
+    with torch.no_grad():
+        for layer in (model.query_encoder, model.key_encoder, model.value_encoder):
+            layer.weight.zero_()
+            layer.bias.zero_()
+            layer.weight[0, 0] = 0.5
+        valid = model(signal, signal, state)
+        assert torch.isfinite(valid.state.matrix).all()
+        projection = getattr(model, encoder)
+        projection.weight[0, 0] = 2.0
+        assert torch.isinf(projection(signal)[0, 0])
+        with pytest.raises(ValueError, match=r"encoded .*non-finite"):
+            model(signal, signal, state)
     assert torch.count_nonzero(state.matrix) == 0 and state.steps == 0
 
 
