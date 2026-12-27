@@ -31,6 +31,11 @@ def test_shared_kernel_has_one_context_and_distinct_module_parameters():
     assert state.workspace["context"].producer == "kernel"
     assert state.workspace["velocity"].origin == "observed"
     assert state.version == 1
+    assert sum(t.numel() for t in state.core.named_tensors().values()) == 80
+    for unit in state.modules.values():
+        tensors = (unit.stream, unit.regions, unit.association.matrix)
+        assert [t.numel() for t in tensors] == [16, 32, 128]
+    assert all(slot.value.numel() == 16 for slot in state.workspace.values())
 
 
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
@@ -61,6 +66,41 @@ def test_intervention_changes_only_dependent_path_with_context_held_fixed(dtype)
     assert not torch.equal(draw_a.preview("stroke"), draw_b.preview("stroke"))
     assert draw_b.commit(right).workspace["stroke"].origin == "imagined"
     assert "stroke" not in left.workspace
+
+
+def test_intervention_before_ingress_can_reach_lighting_through_context():
+    model = IPOM([LIGHT], seed=7)
+    x = torch.linspace(-1, 1, model.width, dtype=torch.float64)[None, :]
+    base = model.initial_state({"velocity": x, "lamp": torch.ones_like(x)})
+    tokens = torch.tensor([[2, 4, 8]])
+
+    def ingest(state):
+        return model.ingest(tokens, state, read="velocity").commit(state)
+
+    actual = ingest(base)
+    early = ingest(base.imagine("early", velocity=-x))
+    late = actual.imagine("late", velocity=-x)
+    for name in ("velocity", "lamp"):
+        assert torch.equal(early.read(name), late.read(name))
+    assert not torch.equal(early.read("context"), late.read("context"))
+
+    def glow(state):
+        return model(state, active=("lighting",)).preview("glow")
+
+    assert torch.equal(glow(actual), glow(late))
+    assert not torch.equal(glow(actual), glow(early))
+
+
+def test_branch_label_and_slot_names_are_independent():
+    model = IPOM([ModuleSpec("motion", "branch", "self")])
+    x = torch.ones(1, model.width, dtype=torch.float64)
+    base = model.initial_state({"branch": x, "self": x})
+    fork = base.imagine("reverse", branch=-x, self=2 * x)
+    assert fork.branch == "reverse"
+    assert torch.equal(fork.read("branch"), -x)
+    assert torch.equal(fork.read("self"), 2 * x)
+    assert torch.equal(base.read("branch"), x)
+    assert torch.equal(base.read("self"), x)
 
 
 def test_ingress_and_private_state_publish_together_with_their_writes():

@@ -68,9 +68,10 @@ class IPOMState:
         """Return a differentiable copy. An absent slot raises KeyError."""
         return self.workspace[address].value
 
-    def imagine(self, branch: str, **changes: Tensor) -> "IPOMState":
+    def imagine(self, branch: str, /, **changes: Tensor) -> "IPOMState":
         """Fork a named hypothesis with optional replacements of existing values.
 
+        Pass the branch label positionally. Every keyword names a workspace slot.
         Other slots and recurrent states stay fixed until explicitly advanced.
         """
         check_name(branch)

@@ -81,10 +81,13 @@ slot through `read` or `preview` preserves autograd connectivity.
 ### Hypothetical branches
 
 `state.imagine("reverse", velocity=-velocity)` creates an independent **successor**
-of the supplied snapshot. Replacements must match existing slot shapes and dtypes.
-The fork shares unchanged state, freezes the previous context and marks intervened
-values and subsequent writes as `imagined`. A proposal from the fork fails to commit
-against the original state. Compare several alternatives by forking the same original.
+of the supplied snapshot. Pass the branch label positionally. Each keyword names
+an existing slot, even when the slot is called `branch` or `self`. Replacements
+must match the original shape, device and dtype. The fork shares unchanged state
+and marks the replacements and subsequent writes as `imagined`. It keeps the old
+context unless you replace that slot or run ingress again. A proposal from the
+fork fails to commit against the original state. Fork each alternative from the
+same original. Nested forks are unsupported.
 
 To include the context path in a counterfactual, fork **before** ingress and apply
 the same tokens in both branches. See the [paired example](../examples/intervention.py)

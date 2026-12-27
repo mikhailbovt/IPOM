@@ -31,6 +31,14 @@ through the kernel. Reusing an old path after changing velocity can hide an effe
 The caller controls which steps to rerun. A fork holds existing values fixed until a
 step explicitly replaces them.
 
+The [timing test](../tests/test_model.py) runs the same change in two orders.
+Both forks end up with identical velocity and lamp inputs.
+
+| When velocity changes | Context read by lighting | Expected lighting output |
+| --- | --- | --- |
+| After token ingress | Original | Identical to the baseline |
+| Before token ingress | Recomputed from the changed velocity | Can differ from the baseline |
+
 The broader research question is whether a learned operator retains its meaning
 across representations. If $B$ translates between two representations and $T$
 and $U$ are corresponding edits, a useful test is
@@ -69,7 +77,7 @@ linear maps give the coefficients of a diagonal affine recurrence.
 
 $$
 \begin{aligned}
-u_t &= \operatorname{SwiGLU}(\operatorname{LayerNorm}(x_t+c)) \\
+u_t &= \mathrm{SwiGLU}(\mathrm{LayerNorm}(x_t+c)) \\
 a_t &= \sigma(U_a V_a u_t), \qquad b_t = U_b V_b u_t \\
 s_t &= a_t \odot s_{t-1} + b_t, \qquad y_t = s_t + u_t .
 \end{aligned}
@@ -95,13 +103,14 @@ training, shift the target by one position.
 
 ### 2. Regional ticks
 
-At a block boundary, Common receives the mean of the last stream layer's outputs.
-Every active region reads the **previous** regional tensor. For a directed edge
-from $s$ to $r$, the message uses the source's output port, a projection shared by
-the channel type, and a learned scalar gate.
+At a block boundary, Common receives the mean of the last stream layer's outputs
+if it is active. Every active region reads the **previous** regional tensor.
+Let $E_r$ contain the edges into $r$ with both endpoints active. An edge
+$e=(s,r,j)$ uses the source's affine output port $P_s$, a projection $W_j$
+shared by all edges on channel $j$, and a learned scalar gate.
 
 $$
-m_r = \sum_{s \to r} \sigma(\alpha_{sr}) W_{\mathrm{type}(sr)} P_s h_s .
+m_r = \sum_{e=(s,r,j) \in E_r} \sigma(\alpha_e) W_j P_s(h_s) .
 $$
 
 Each cell combines its previous state, projected messages, a workspace read and
@@ -146,10 +155,13 @@ $$
 A' = (1-\alpha)A + \eta(v-Ak)k^\top .
 $$
 
-The encoders bound the key norm by one and the absolute value of each value
-coordinate by one. With $0 \leq \eta \leq 1-\alpha$ the homogeneous part is
-nonexpansive. Nonorthogonal keys can still interfere. The default limit is 256
-writes per module. Hitting that limit raises an error before the next write.
+The encoders bound the key norm by one and each value coordinate by one in
+absolute value. For a fixed key and value, a difference between two old matrices
+is right-multiplied by $(1-\alpha)I-\eta k k^\top$. Its eigenvalues lie in
+$[0,1-\alpha]$ when $0 \leq \eta \leq 1-\alpha$. The write therefore cannot
+amplify that difference in Frobenius norm. Nonorthogonal keys can still interfere.
+The default limit is 256 writes per module. Hitting that limit raises an error
+before the next write.
 
 A [capsule](../src/ipom/core/components.py) gathers selected coordinates,
 applies a trainable network and scatters the replacements into its input.
@@ -169,6 +181,13 @@ many features. At the workspace level the unit of replacement is a whole slot.
 
 The two columns are alternative constructors. The counts exclude state and integer
 index buffers. The modular model with two modules has 33,938 parameters.
+
+For each batch lane, the modular kernel carries 80 floating-point values. Each
+module adds 16 stream values, 32 regional values and 128 association values.
+Each populated workspace slot adds 16 more. With $M$ modules and $S$ slots,
+one snapshot therefore holds $80 + 176M + 16S$ floating-point values per lane.
+This counts tensor elements only. It excludes model weights, metadata, other
+live snapshots, saved gradients and temporary buffers.
 
 ## Scope
 
