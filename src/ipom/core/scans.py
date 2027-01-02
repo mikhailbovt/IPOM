@@ -1,7 +1,26 @@
-"""Two independently ordered implementations of diagonal affine composition."""
+"""Ordered and parallel implementations of diagonal affine composition."""
+
+from contextlib import contextmanager
+from threading import local
 
 import torch
 from torch import Tensor
+
+_scope = local()
+
+
+@contextmanager
+def _mapped_checks():
+    """Return tensor predicates through the map before the host accepts any result."""
+    if getattr(_scope, "checks", None) is not None:
+        raise RuntimeError("nested mapped scans are not supported")
+    checks = []
+    _scope.checks = checks
+    try:
+        yield checks
+    finally:
+        del _scope.checks
+        checks.clear()
 
 
 def require_tensor(value: Tensor, shape: tuple[int, ...], *, like: Tensor, name: str) -> None:
@@ -9,7 +28,11 @@ def require_tensor(value: Tensor, shape: tuple[int, ...], *, like: Tensor, name:
         raise ValueError(f"{name} must have shape {shape}")
     if value.dtype != like.dtype or value.device != like.device:
         raise ValueError(f"{name} dtype/device must match {like.dtype}/{like.device}")
-    if not bool(torch.isfinite(value).all()):
+    valid = torch.isfinite(value).all()
+    checks = getattr(_scope, "checks", None)
+    if checks is not None:
+        checks.append(valid)
+    elif not bool(valid):
         raise ValueError(f"{name} contains non-finite values")
 
 
@@ -63,3 +86,17 @@ def affine_scan_associative(a: Tensor, b: Tensor, initial: Tensor) -> tuple[Tens
     states = composed_a * initial.unsqueeze(1) + composed_b
     require_tensor(states, tuple(a.shape), like=a, name="scan result")
     return states, states[:, -1]
+
+
+
+def affine_scan_unbound(a: Tensor, b: Tensor, initial: Tensor) -> tuple[Tensor, Tensor]:
+    """One time-axis split per input so backward assembles each gradient only once."""
+    _validate(a, b, initial)
+    state = initial
+    values = []
+    for gate, write in zip(a.unbind(1), b.unbind(1), strict=True):
+        state = gate * state + write
+        values.append(state)
+    states = torch.stack(values, dim=1) if values else a.new_empty(a.shape)
+    require_tensor(states, tuple(a.shape), like=a, name="scan result")
+    return states, state

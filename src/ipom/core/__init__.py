@@ -9,7 +9,7 @@ from .components import (
 )
 from .config import CoreConfig, Edge
 from .native import CoreOutput, CoreTrace, NativeCore
-from .scans import affine_scan_associative, affine_scan_serial
+from .scans import affine_scan_associative, affine_scan_serial, affine_scan_unbound
 from .state import CoreState
 
 __all__ = [
@@ -26,4 +26,5 @@ __all__ = [
     "WorkspaceBridges",
     "affine_scan_associative",
     "affine_scan_serial",
+    "affine_scan_unbound",
 ]

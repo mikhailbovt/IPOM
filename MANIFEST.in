@@ -1,5 +1,8 @@
-include CITATION.cff
+include CITATION.cff CHANGELOG.md
 include .github/CONTRIBUTING.md
+recursive-include benchmarks *.py *.md CONTENTS.json
+include benchmarks/results/*.csv benchmarks/results/*.svg
 recursive-include docs *.md *.svg
-recursive-include examples *.py
+recursive-include examples *.py *.md
+recursive-include scripts *.py
 recursive-include tests *.py

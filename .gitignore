@@ -30,7 +30,14 @@ Thumbs.db
 *.npz
 *.zip
 *.tar.gz
+*.whl
+*.bin
+*.out
+*.err
 checkpoints/
 data/
 outputs/
 runs/
+life-demo/
+life-cohort/
+comparison-output/

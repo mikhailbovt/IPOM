@@ -2,6 +2,12 @@
 
 [IPOM](../README.md) / API · [Architecture](architecture.md) · [Examples](../examples)
 
+[Browse all public names](reference.md) or choose an
+[execution profile](architecture.md#which-mechanism-runs). The dense,
+trainable [streaming kernel](stream.md) accepts direct signals. For
+typed observations and durable personal learning, start with
+[Session](session.md), [SystemImage](manifest.md) and [Life](life.md).
+
 Use `IPOM` for rounds between modules with named inputs and outputs.
 Use `NativeCore` for direct control over token chunks, active regions and graph edges.
 Both are ordinary `torch.nn.Module` instances.
@@ -176,3 +182,59 @@ assert recall.shape == key.shape
 A read uses the old matrix. A write returns a new matrix and a write count.
 The default lifetime is 256 writes. Reads still work at the limit. Starting a
 fresh state discards associations, so choose a reset boundary explicitly.
+
+## Function-preserving growth
+
+[Replication](growth.md) widens a Kernel and its CommonReason bridge on a copy.
+Use `lift` on each private carry. The application owns the admission decision.
+
+## Routing and storage
+
+[Matcher and Pager](paging.md) select candidates and admit the full dependency
+closure before any cold load. Use Session to commit the resulting proposal.
+
+## Regional least squares
+
+Both `ridge` and `LocalMap.fit` accept `method="qr"` for a reduced QR
+factorization of the design augmented by a scaled identity. It solves the
+same regularized problem without forming normal equations. Prefer it for
+highly correlated representations and check numerical residuals in the
+intended precision. The default `method="normal"` keeps the original arithmetic
+for compatible runs. A solver change still requires a new learning contract.
+
+## Shared search coefficients
+
+[Split operators](catalog.md) fit a regional map whose first rows are also
+its public response descriptor. Rank on those rows, then use a Pager lease
+to supply the remaining coefficients of the selected version.
+
+## Shared response basis
+
+[BasisLearner](basis.md) learns a response space from calibration experiments.
+Acquire personal Coordinates on the same ordered grid. Serve the ResponseBasis
+with version-bound coordinate pages, with no need to retain the learning frame
+in the execution process.
+
+## Learning from hard choices
+
+[Terminal feedback](credit.md) assigns a delayed cost to categorical decisions
+and retains continuous gradients along the realized path. The [example](../examples/outcome.py)
+uses two hard moves with a single observation at the end. When all costs are
+known, [score a menu](../examples/menu.py) with `CommonReason.alternatives`
+and train with `expected_cost`.
+
+A delayed learning rule can explicitly [retain the active behavior](feedback.md)
+with a reviewed reason. Inspect the decision at the current head with
+`Life.learning_decision`.
+
+## Uncertain observations
+
+[SensorModel](belief.md) learns a finite response table from independent
+calibration triples. Use `condition` for a belief over exclusive states and
+`inquire` to price a new independent measurement before seeing its answer.
+
+## Choosing a correction
+
+[SensorPanel and choose_update](panel.md) support scoped replacements of
+individual and joint observation laws. Validate on separate cases, protect old
+skills, and keep the current version when interventions are indistinguishable.
